@@ -288,16 +288,13 @@ function Hero() {
             className="hero-subtitle reveal reveal-delay-2"
             data-testid="text-hero-summary"
           >
-            Backend Software Engineer with 3+ years of experience designing and
-            scaling distributed, event-driven backend systems in high-throughput,
-            low-latency production environments at Citi. Core strengths: Java,
-            Spring Boot, Kafka, Docker, SQL databases, and CI/CD, with hands-on
-            ownership of microservices architecture, API design, database
-            migrations, and system performance tuning. Track record of taking
-            systems from design through production, including a
-            monolith-to-microservices migration and multiple large-scale
-            infrastructure migrations. Also builds AI-powered developer tooling
-            (OpenAI, Gemini) outside of core work.
+            Backend Software Engineer with 3+ years of experience at Citi building
+            distributed, event-driven systems for high-throughput, low-latency
+            environments. Experienced in Java, Spring Boot, Kafka, Docker, SQL,
+            CI/CD, microservices, API design, database migrations, and performance
+            tuning. Delivered a monolith-to-microservices migration and multiple
+            infrastructure migrations from design through production. Also builds
+            AI-powered developer tools using OpenAI and Gemini.
           </p>
           <div className="hero-actions reveal reveal-delay-3">
             <button
