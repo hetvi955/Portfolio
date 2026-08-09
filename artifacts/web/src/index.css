@@ -225,6 +225,8 @@
 .hero-kicker { display: flex; align-items: center; gap: 10px; margin-bottom: 25px; }
 .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 5px color-mix(in srgb, var(--coral) 17%, transparent); }
 .hero-title { max-width: 790px; margin: 0; font-size: clamp(4.5rem, 10.5vw, 9.4rem); font-weight: 400; letter-spacing: -.055em; line-height: .86; }
+.hero-name, .hero-specialty { display: block; }
+.hero-specialty { margin-top: .12em; font-size: clamp(2.65rem, 6.2vw, 5.6rem); letter-spacing: -.045em; line-height: .92; }
 .hero-title em { color: var(--coral); font-style: italic; }
 .hero-subtitle { max-width: 530px; margin: 35px 0 0; color: color-mix(in srgb, var(--ink) 69%, transparent); font-size: 1.05rem; line-height: 1.65; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }

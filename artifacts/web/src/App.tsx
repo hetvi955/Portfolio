@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import type { ReactNode } from 'react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -13,12 +13,12 @@ import {
   Phone,
   Sun,
   X,
-} from 'lucide-react';
-import { ErrorBoundary } from '@/components/error-boundary';
-import { Toaster } from '@/components/ui/toaster';
-import { TooltipProvider } from '@/components/ui/tooltip';
-import NotFound from '@/pages/not-found';
-import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
+} from "lucide-react";
+import { ErrorBoundary } from "@/components/error-boundary";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import NotFound from "@/pages/not-found";
+import { Route, Switch, useLocation, Router as WouterRouter } from "wouter";
 
 const queryClient = new QueryClient();
 
@@ -26,92 +26,119 @@ type IconProps = { size?: number; strokeWidth?: number };
 
 const impacts = [
   {
-    name: 'Monolith decomposition',
+    name: "Monolith decomposition",
     detail:
-      'Decomposed a legacy monolith into 17 Kafka-based Java microservices and upgraded the shared framework across three services.',
-    metric: '+30%',
+      "Decomposed a legacy monolith into 17 Kafka-based Java microservices and upgraded the shared framework across three services.",
+    metric: "+30%",
   },
   {
-    name: 'Production load balancing',
+    name: "Production load balancing",
     detail:
-      'Investigated uneven pod utilization, redesigned host allocation logic, and added regression tests for the affected services.',
-    metric: '99%',
+      "Investigated uneven pod utilization, redesigned host allocation logic, and added regression tests for the affected services.",
+    metric: "99%",
   },
   {
-    name: 'Log replay client',
+    name: "Log replay client",
     detail:
-      'Built an internal client that reconstructs FIX message flows from persisted metadata and validates request lifecycles against live queues.',
-    metric: '-60%',
+      "Built an internal client that reconstructs FIX message flows from persisted metadata and validates request lifecycles against live queues.",
+    metric: "-60%",
   },
   {
-    name: 'JVM memory and GC work',
+    name: "JVM memory and GC work",
     detail:
-      'Redesigned data structures and purge algorithms for memory-intensive batch processing, then profiled heap use and GC behavior.',
-    metric: '-70%',
+      "Redesigned data structures and purge algorithms for memory-intensive batch processing, then profiled heap use and GC behavior.",
+    metric: "-70%",
   },
   {
-    name: 'Sybase to Oracle migration',
+    name: "Sybase to Oracle migration",
     detail:
-      'Rewrote 30+ SQL queries, built failover-aware data access APIs, and moved 40+ scheduled jobs from Python and Shell to Java services.',
-    metric: '-60%',
+      "Rewrote 30+ SQL queries, built failover-aware data access APIs, and moved 40+ scheduled jobs from Python and Shell to Java services.",
+    metric: "-60%",
   },
   {
-    name: 'Messaging and test migration',
+    name: "Messaging and test migration",
     detail:
-      'Led a Tibco-to-Solace migration, increased automated test coverage, and implemented TLS-encrypted service communication with Stunnel.',
-    metric: '4→50%',
+      "Led a Tibco-to-Solace migration, increased automated test coverage, and implemented TLS-encrypted service communication with Stunnel.",
+    metric: "4→50%",
   },
   {
-    name: 'Reporting service internship',
+    name: "Reporting service internship",
     detail:
-      'Built a Java, Spring Boot, and Angular reporting service and automated stakeholder report generation with Apache POI.',
-    metric: '-40%',
+      "Built a Java, Spring Boot, and Angular reporting service and automated stakeholder report generation with Apache POI.",
+    metric: "-40%",
   },
 ];
 
 const skillGroups = [
-  ['Languages', ['Java', 'Python', 'SQL', 'JavaScript', 'TypeScript', 'C++']],
+  ["Languages", ["Java", "Python", "SQL", "JavaScript", "TypeScript", "C++"]],
   [
-    'Architecture',
-    ['Spring Boot', 'REST APIs', 'Microservices', 'Distributed Systems', 'Event-Driven Architecture'],
+    "Architecture",
+    [
+      "Spring Boot",
+      "REST APIs",
+      "Microservices",
+      "Distributed Systems",
+      "Event-Driven Architecture",
+    ],
   ],
-  ['Messaging', ['Kafka', 'Solace', 'Tibco']],
-  ['Data', ['Oracle', 'PostgreSQL', 'MySQL', 'MongoDB', 'Sybase']],
-  ['Platform', ['Docker', 'Kubernetes', 'Jenkins', 'Git', 'Maven', 'Gradle', 'AWS', 'Azure']],
-  ['Runtime', ['JVM tuning', 'Memory profiling', 'GC optimization', 'Log4j', 'Thread-local pooling']],
-  ['Quality', ['JUnit', 'Mockito', 'Cucumber', 'Integration testing']],
-  ['Security & protocol', ['TLS/SSL', 'Stunnel', 'FIX Protocol']],
+  ["Messaging", ["Kafka", "Solace", "Tibco"]],
+  ["Data", ["Oracle", "PostgreSQL", "MySQL", "MongoDB", "Sybase"]],
+  [
+    "Platform",
+    [
+      "Docker",
+      "Kubernetes",
+      "Jenkins",
+      "Git",
+      "Maven",
+      "Gradle",
+      "AWS",
+      "Azure",
+    ],
+  ],
+  [
+    "Runtime",
+    [
+      "JVM tuning",
+      "Memory profiling",
+      "GC optimization",
+      "Log4j",
+      "Thread-local pooling",
+    ],
+  ],
+  ["Quality", ["JUnit", "Mockito", "Cucumber", "Integration testing"]],
+  ["Security & protocol", ["TLS/SSL", "Stunnel", "FIX Protocol"]],
 ];
 
 function AppMeta() {
   useEffect(() => {
-    document.title = 'Hetvi Bhansali — Distributed systems engineer';
+    document.title = "Hetvi Bhansali — Distributed systems engineer";
     const description =
-      'Portfolio of Hetvi Bhansali, a software engineer building distributed, event-driven backend systems at Citi.';
+      "Portfolio of Hetvi Bhansali, a software engineer building distributed, event-driven backend systems at Citi.";
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) {
-      meta = document.createElement('meta');
-      meta.setAttribute('name', 'description');
+      meta = document.createElement("meta");
+      meta.setAttribute("name", "description");
       document.head.appendChild(meta);
     }
-    meta.setAttribute('content', description);
-    document.documentElement.lang = 'en';
+    meta.setAttribute("content", description);
+    document.documentElement.lang = "en";
   }, []);
   return null;
 }
 
 function useReveal() {
   useEffect(() => {
-    const elements = document.querySelectorAll<HTMLElement>('.reveal');
-    if (!('IntersectionObserver' in window)) {
-      elements.forEach((element) => element.classList.add('is-visible'));
+    const elements = document.querySelectorAll<HTMLElement>(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      elements.forEach((element) => element.classList.add("is-visible"));
       return;
     }
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
+            entry.target.classList.add("is-visible");
             observer.unobserve(entry.target);
           }
         });
@@ -123,56 +150,77 @@ function useReveal() {
   }, []);
 }
 
-function Header({ dark, onToggleTheme }: { dark: boolean; onToggleTheme: () => void }) {
+function Header({
+  dark,
+  onToggleTheme,
+}: {
+  dark: boolean;
+  onToggleTheme: () => void;
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState('home');
+  const [active, setActive] = useState("home");
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 18);
-      const sections = ['home', 'impact', 'skills', 'project', 'about', 'contact'];
+      const sections = [
+        "home",
+        "impact",
+        "skills",
+        "project",
+        "about",
+        "contact",
+      ];
       const current = sections.reduce((nearest, id) => {
         const element = document.getElementById(id);
         if (!element) return nearest;
         return element.getBoundingClientRect().top <= 140 ? id : nearest;
-      }, 'home');
+      }, "home");
       setActive(current);
     };
     onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const navItems = [
-    ['impact', 'Impact'],
-    ['skills', 'Skills'],
-    ['project', 'Project'],
-    ['about', 'About'],
+    ["impact", "Impact"],
+    ["skills", "Skills"],
+    ["project", "Project"],
+    ["about", "About"],
   ];
 
   const goTo = (id: string) => {
     setMenuOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <header className={`site-nav ${scrolled ? 'scrolled' : ''}`} data-testid="site-header">
+    <header
+      className={`site-nav ${scrolled ? "scrolled" : ""}`}
+      data-testid="site-header"
+    >
       <div className="portfolio-container nav-inner">
         <button
           className="brand-mark focus-ring"
-          onClick={() => goTo('home')}
+          onClick={() => goTo("home")}
           data-testid="button-home"
           aria-label="Return to the top of Hetvi Bhansali's portfolio"
         >
-          <span className="brand-glyph" aria-hidden="true">HB</span>
+          <span className="brand-glyph" aria-hidden="true">
+            HB
+          </span>
           <span className="brand-name">Hetvi Bhansali</span>
         </button>
-        <nav className={`nav-links ${menuOpen ? 'open' : ''}`} aria-label="Primary navigation">
+        <nav
+          className={`nav-links ${menuOpen ? "open" : ""}`}
+          aria-label="Primary navigation"
+        >
           {navItems.map(([id, label]) => (
             <button
               key={id}
-              className={`nav-link focus-ring ${active === id ? 'active' : ''}`}
+              className={`nav-link focus-ring ${active === id ? "active" : ""}`}
               onClick={() => goTo(id)}
               data-testid={`link-nav-${id}`}
             >
@@ -181,7 +229,7 @@ function Header({ dark, onToggleTheme }: { dark: boolean; onToggleTheme: () => v
           ))}
           <button
             className="nav-link focus-ring"
-            onClick={() => goTo('contact')}
+            onClick={() => goTo("contact")}
             data-testid="link-nav-contact"
           >
             Contact
@@ -192,8 +240,8 @@ function Header({ dark, onToggleTheme }: { dark: boolean; onToggleTheme: () => v
             className="theme-toggle focus-ring"
             onClick={onToggleTheme}
             data-testid="button-theme-toggle"
-            aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
-            title={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+            aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+            title={dark ? "Switch to light theme" : "Switch to dark theme"}
           >
             {dark ? <Sun size={15} /> : <Moon size={15} />}
           </button>
@@ -201,7 +249,9 @@ function Header({ dark, onToggleTheme }: { dark: boolean; onToggleTheme: () => v
             className="menu-toggle focus-ring"
             onClick={() => setMenuOpen((open) => !open)}
             data-testid="button-mobile-menu"
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={
+              menuOpen ? "Close navigation menu" : "Open navigation menu"
+            }
             aria-expanded={menuOpen}
           >
             {menuOpen ? <X size={16} /> : <Menu size={16} />}
@@ -213,27 +263,48 @@ function Header({ dark, onToggleTheme }: { dark: boolean; onToggleTheme: () => v
 }
 
 function Hero() {
-  const scrollToImpact = () => document.getElementById('impact')?.scrollIntoView({ behavior: 'smooth' });
+  const scrollToImpact = () =>
+    document.getElementById("impact")?.scrollIntoView({ behavior: "smooth" });
   return (
     <section id="home" className="hero" data-testid="section-home">
       <div className="portfolio-container hero-grid">
         <div className="hero-copy">
           <div className="hero-kicker reveal" data-testid="status-available">
             <span className="status-dot" aria-hidden="true" />
-          <span className="eyebrow">Software engineer · Java backend</span>
+            <span className="eyebrow">Software engineer · Java backend</span>
           </div>
-          <h1 className="hero-title display-font reveal reveal-delay-1" data-testid="text-hero-title">
-            Hetvi<br />
-            Distributed systems<br />
-            <em>Java · Kafka · backend.</em>
+          <h1
+            className="hero-title display-font reveal reveal-delay-1"
+            data-testid="text-hero-title"
+          >
+            <span className="hero-name">Hetvi Bhansali</span>
+            <span className="hero-specialty">
+              <em>
+                Distributed Systems · Event-Driven Architecture · Java
+              </em>
+            </span>
           </h1>
-          <p className="hero-subtitle reveal reveal-delay-2" data-testid="text-hero-summary">
-            I&apos;m Hetvi, an SDE2 at Citi. I work on Java and Spring Boot systems, including 17 Kafka
-            microservices, database migrations, and performance improvements such as 30% higher throughput
-            and 70% lower JVM heap usage.
+          <p
+            className="hero-subtitle reveal reveal-delay-2"
+            data-testid="text-hero-summary"
+          >
+            Backend Software Engineer with 3+ years of experience designing and
+            scaling distributed, event-driven backend systems in high-throughput,
+            low-latency production environments at Citi. Core strengths: Java,
+            Spring Boot, Kafka, Docker, SQL databases, and CI/CD, with hands-on
+            ownership of microservices architecture, API design, database
+            migrations, and system performance tuning. Track record of taking
+            systems from design through production, including a
+            monolith-to-microservices migration and multiple large-scale
+            infrastructure migrations. Also builds AI-powered developer tooling
+            (OpenAI, Gemini) outside of core work.
           </p>
           <div className="hero-actions reveal reveal-delay-3">
-            <button className="button-primary focus-ring" onClick={scrollToImpact} data-testid="button-see-impact">
+            <button
+              className="button-primary focus-ring"
+              onClick={scrollToImpact}
+              data-testid="button-see-impact"
+            >
               View experience <ArrowDown size={15} />
             </button>
             <a
@@ -247,11 +318,22 @@ function Hero() {
             </a>
           </div>
         </div>
-        <div className="hero-orbit reveal reveal-delay-2" aria-label="Hetvi Bhansali initials graphic">
+        <div
+          className="hero-orbit reveal reveal-delay-2"
+          aria-label="Hetvi Bhansali initials graphic"
+        >
           <div className="orbit-ring" aria-hidden="true" />
           <div className="orbit-ring orbit-ring-two" aria-hidden="true" />
-          <div className="orbit-core" data-testid="graphic-initials"><span>HB</span></div>
-          <p className="hero-note">distributed systems<br />event-driven architecture<br />Citi Corp</p>
+          <div className="orbit-core" data-testid="graphic-initials">
+            <span>HB</span>
+          </div>
+          <p className="hero-note">
+            distributed systems
+            <br />
+            event-driven architecture
+            <br />
+            Citi Corp
+          </p>
         </div>
       </div>
     </section>
@@ -269,21 +351,28 @@ function Proof() {
           </div>
           <div className="reveal reveal-delay-1">
             <p className="proof-copy" data-testid="text-proof-summary">
-              I have 3+ years of experience working across system decomposition, messaging migrations,
-              production reliability, performance tuning, and secure financial communication.
+              I have 3+ years of experience working across system decomposition,
+              messaging migrations, production reliability, performance tuning,
+              and secure financial communication.
             </p>
             <div className="proof-stats">
               <div className="proof-stat" data-testid="stat-years">
                 <span className="proof-value">3+</span>
-                <span className="proof-label">years building backend systems</span>
+                <span className="proof-label">
+                  years building backend systems
+                </span>
               </div>
               <div className="proof-stat" data-testid="stat-services">
                 <span className="proof-value">17</span>
-                <span className="proof-label">Kafka microservices from one monolith</span>
+                <span className="proof-label">
+                  Kafka microservices from one monolith
+                </span>
               </div>
               <div className="proof-stat" data-testid="stat-defects">
                 <span className="proof-value">-35%</span>
-                <span className="proof-label">production defects after decomposition</span>
+                <span className="proof-label">
+                  production defects after decomposition
+                </span>
               </div>
             </div>
           </div>
@@ -306,7 +395,11 @@ function Impact() {
         </div>
         <div className="impact-list" data-testid="list-impact">
           {impacts.map((impact, index) => (
-            <article className="impact-row reveal" key={impact.name} data-testid={`card-impact-${index}`}>
+            <article
+              className="impact-row reveal"
+              key={impact.name}
+              data-testid={`card-impact-${index}`}
+            >
               <span className="impact-number">0{index + 1}</span>
               <h3 className="impact-name">{impact.name}</h3>
               <p className="impact-detail">{impact.detail}</p>
@@ -324,7 +417,11 @@ function Impact() {
 
 function Skills() {
   return (
-    <section id="skills" className="skills-section section-pad" data-testid="section-skills">
+    <section
+      id="skills"
+      className="skills-section section-pad"
+      data-testid="section-skills"
+    >
       <div className="portfolio-container">
         <div className="skills-heading reveal">
           <div>
@@ -335,10 +432,18 @@ function Skills() {
         </div>
         <div className="skills-grid" data-testid="grid-skills">
           {skillGroups.map(([name, skills], index) => (
-            <div className="skill-group reveal" key={name as string} data-testid={`group-skill-${index}`}>
+            <div
+              className="skill-group reveal"
+              key={name as string}
+              data-testid={`group-skill-${index}`}
+            >
               <h3>{name as string}</h3>
               <ul className="skill-list">
-                {(skills as string[]).map((skill) => <li className="skill-chip" key={skill}>{skill}</li>)}
+                {(skills as string[]).map((skill) => (
+                  <li className="skill-chip" key={skill}>
+                    {skill}
+                  </li>
+                ))}
               </ul>
             </div>
           ))}
@@ -356,32 +461,78 @@ function Project() {
         <div className="project-intro reveal">
           <div className="eyebrow">04 / Personal project</div>
           <h2 className="section-title">AI-assisted code review.</h2>
-          <p>A project exploring how context and previous feedback can be used during pull request review.</p>
-        </div>
-        <article className="project-card reveal reveal-delay-1" data-testid="card-project-review-platform">
-          <div className="project-topline">
-            <span className="project-label">Personal project · in progress</span>
-          </div>
-          <h3>GitHub pull request<br />review<br /><em>platform.</em></h3>
           <p>
-            A Java 17 and Spring Boot platform that uses pull request context, review memory, and risk
-            scoring to organize feedback.
+            A project exploring how context and previous feedback can be used
+            during pull request review.
+          </p>
+        </div>
+        <article
+          className="project-card reveal reveal-delay-1"
+          data-testid="card-project-review-platform"
+        >
+          <div className="project-topline">
+            <span className="project-label">
+              Personal project · in progress
+            </span>
+          </div>
+          <h3>
+            GitHub pull request
+            <br />
+            review
+            <br />
+            <em>platform.</em>
+          </h3>
+          <p>
+            A Java 17 and Spring Boot platform that uses pull request context,
+            review memory, and risk scoring to organize feedback.
           </p>
           <div className="project-points">
-            <div className="project-point"><strong>Contextual review</strong><span>uses the surrounding project context</span></div>
-            <div className="project-point"><strong>Review memory</strong><span>stores earlier feedback for later reviews</span></div>
-            <div className="project-point"><strong>PR risk scoring</strong><span>adds a risk signal to each pull request</span></div>
+            <div className="project-point">
+              <strong>Contextual review</strong>
+              <span>uses the surrounding project context</span>
+            </div>
+            <div className="project-point">
+              <strong>Review memory</strong>
+              <span>stores earlier feedback for later reviews</span>
+            </div>
+            <div className="project-point">
+              <strong>PR risk scoring</strong>
+              <span>adds a risk signal to each pull request</span>
+            </div>
           </div>
           <div className="project-tags">
-            {['Java 17', 'Spring Boot', 'PostgreSQL', 'Docker', 'OpenAI / Gemini APIs'].map((tag) => <span className="project-tag" key={tag}>{tag}</span>)}
+            {[
+              "Java 17",
+              "Spring Boot",
+              "PostgreSQL",
+              "Docker",
+              "OpenAI / Gemini APIs",
+            ].map((tag) => (
+              <span className="project-tag" key={tag}>
+                {tag}
+              </span>
+            ))}
           </div>
-          <button className="project-toggle focus-ring" onClick={() => setOpen((value) => !value)} data-testid="button-project-details" aria-expanded={open}>
-            {open ? 'Hide project notes' : 'Read project notes'} <ChevronDown size={14} style={{ transform: open ? 'rotate(180deg)' : undefined }} />
+          <button
+            className="project-toggle focus-ring"
+            onClick={() => setOpen((value) => !value)}
+            data-testid="button-project-details"
+            aria-expanded={open}
+          >
+            {open ? "Hide project notes" : "Read project notes"}{" "}
+            <ChevronDown
+              size={14}
+              style={{ transform: open ? "rotate(180deg)" : undefined }}
+            />
           </button>
-          <div className={`project-details ${open ? 'open' : ''}`} aria-hidden={!open}>
+          <div
+            className={`project-details ${open ? "open" : ""}`}
+            aria-hidden={!open}
+          >
             <p>
-              The platform combines GitHub pull request context with OpenAI/Gemini APIs, PostgreSQL
-              persistence, and Dockerized services.
+              The platform combines GitHub pull request context with
+              OpenAI/Gemini APIs, PostgreSQL persistence, and Dockerized
+              services.
             </p>
           </div>
         </article>
@@ -392,7 +543,11 @@ function Project() {
 
 function About() {
   return (
-    <section id="about" className="education-section section-pad" data-testid="section-about">
+    <section
+      id="about"
+      className="education-section section-pad"
+      data-testid="section-about"
+    >
       <div className="portfolio-container">
         <div className="education-heading reveal">
           <div>
@@ -405,12 +560,18 @@ function About() {
           <div className="education-card reveal" data-testid="card-education">
             <h3>NIT Trichy</h3>
             <p>B.Tech Chemical Engineering major, Computer Science minor.</p>
-            <div className="education-meta">Jul 2019 — May 2023 · CGPA 8.32 / 10</div>
+            <div className="education-meta">
+              Jul 2019 — May 2023 · CGPA 8.32 / 10
+            </div>
           </div>
           <div className="education-side reveal reveal-delay-1">
             <div className="side-item" data-testid="item-leadership">
               <h4>Tech Team Head</h4>
-              <p>Office of International Relations, NIT Trichy<br />Mar 2022 — Mar 2023</p>
+              <p>
+                Office of International Relations, NIT Trichy
+                <br />
+                Mar 2022 — Mar 2023
+              </p>
             </div>
             <div className="side-item" data-testid="item-research">
               <h4>Reinforcement Learning research</h4>
@@ -423,14 +584,25 @@ function About() {
           </div>
         </div>
         <div className="education-grid" style={{ marginTop: 80 }}>
-          <div className="education-card reveal" data-testid="card-citi-current">
+          <div
+            className="education-card reveal"
+            data-testid="card-citi-current"
+          >
             <h3>SDE2 at Citi Corp</h3>
-            <p>Distributed, event-driven backend systems and production engineering.</p>
+            <p>
+              Distributed, event-driven backend systems and production
+              engineering.
+            </p>
             <div className="education-meta">Jul 2023 — Present</div>
           </div>
-          <div className="education-card reveal reveal-delay-1" data-testid="card-citi-internship">
+          <div
+            className="education-card reveal reveal-delay-1"
+            data-testid="card-citi-internship"
+          >
             <h3>Technology Analyst / SWE Summer Intern</h3>
-            <p>Citi Corp · reporting service delivery and backend performance.</p>
+            <p>
+              Citi Corp · reporting service delivery and backend performance.
+            </p>
             <div className="education-meta">May 2022 — Jul 2022</div>
           </div>
         </div>
@@ -442,34 +614,81 @@ function About() {
 function Contact() {
   const year = new Date().getFullYear();
   return (
-    <footer id="contact" className="contact-section" data-testid="section-contact">
+    <footer
+      id="contact"
+      className="contact-section"
+      data-testid="section-contact"
+    >
       <div className="portfolio-container">
         <div className="contact-grid">
           <div className="reveal">
             <div className="eyebrow">06 / Contact</div>
-            <h2 className="contact-title">Get in<br /><em>touch.</em></h2>
+            <h2 className="contact-title">
+              Get in
+              <br />
+              <em>touch.</em>
+            </h2>
           </div>
           <p className="contact-copy reveal reveal-delay-1">
-            If you&apos;d like to discuss backend systems, engineering work, or a potential collaboration, you can reach me here.
+            If you&apos;d like to discuss backend systems, engineering work, or
+            a potential collaboration, you can reach me here.
           </p>
         </div>
         <div className="contact-links reveal" data-testid="list-contact-links">
-          <a className="contact-link focus-ring" href="mailto:bhansalihetvi55@gmail.com" data-testid="link-email">
-            <span className="contact-link-label"><Mail size={16} /> bhansalihetvi55@gmail.com</span><ArrowUpRight size={16} />
+          <a
+            className="contact-link focus-ring"
+            href="mailto:bhansalihetvi55@gmail.com"
+            data-testid="link-email"
+          >
+            <span className="contact-link-label">
+              <Mail size={16} /> bhansalihetvi55@gmail.com
+            </span>
+            <ArrowUpRight size={16} />
           </a>
-          <a className="contact-link focus-ring" href="tel:9328868317" data-testid="link-phone">
-            <span className="contact-link-label"><Phone size={16} /> 9328868317</span><ArrowUpRight size={16} />
+          <a
+            className="contact-link focus-ring"
+            href="tel:9328868317"
+            data-testid="link-phone"
+          >
+            <span className="contact-link-label">
+              <Phone size={16} /> 9328868317
+            </span>
+            <ArrowUpRight size={16} />
           </a>
-          <a className="contact-link focus-ring" href="https://www.linkedin.com/in/hetvibhansali/" target="_blank" rel="noreferrer" data-testid="link-linkedin">
-            <span className="contact-link-label"><Linkedin size={16} /> linkedin.com/in/hetvibhansali</span><ArrowUpRight size={16} />
+          <a
+            className="contact-link focus-ring"
+            href="https://www.linkedin.com/in/hetvibhansali/"
+            target="_blank"
+            rel="noreferrer"
+            data-testid="link-linkedin"
+          >
+            <span className="contact-link-label">
+              <Linkedin size={16} /> linkedin.com/in/hetvibhansali
+            </span>
+            <ArrowUpRight size={16} />
           </a>
-          <a className="contact-link focus-ring" href="https://github.com/hetvi955" target="_blank" rel="noreferrer" data-testid="link-github">
-            <span className="contact-link-label"><Github size={16} /> github.com/hetvi955</span><ArrowUpRight size={16} />
+          <a
+            className="contact-link focus-ring"
+            href="https://github.com/hetvi955"
+            target="_blank"
+            rel="noreferrer"
+            data-testid="link-github"
+          >
+            <span className="contact-link-label">
+              <Github size={16} /> github.com/hetvi955
+            </span>
+            <ArrowUpRight size={16} />
           </a>
         </div>
         <div className="footer-line">
           <span>© {year} Hetvi Bhansali</span>
-          <a className="back-top focus-ring" href="#home" data-testid="link-back-to-top">Back to top ↑</a>
+          <a
+            className="back-top focus-ring"
+            href="#home"
+            data-testid="link-back-to-top"
+          >
+            Back to top ↑
+          </a>
         </div>
       </div>
     </footer>
@@ -477,11 +696,13 @@ function Contact() {
 }
 
 function Home() {
-  const [dark, setDark] = useState(() => localStorage.getItem('hetvi-theme') === 'dark');
+  const [dark, setDark] = useState(
+    () => localStorage.getItem("hetvi-theme") === "dark",
+  );
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', dark);
-    localStorage.setItem('hetvi-theme', dark ? 'dark' : 'light');
+    document.documentElement.classList.toggle("dark", dark);
+    localStorage.setItem("hetvi-theme", dark ? "dark" : "light");
   }, [dark]);
 
   useReveal();
@@ -522,7 +743,7 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
           <Router />
         </WouterRouter>
         <Toaster />
