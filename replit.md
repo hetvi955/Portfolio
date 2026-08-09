@@ -1,6 +1,6 @@
-# [Project name]
+# Hetvi Bhansali Portfolio
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A personal portfolio for software engineer Hetvi Bhansali, highlighting distributed systems experience, measurable engineering impact, technical skills, and selected projects.
 
 ## Run & Operate
 
@@ -22,19 +22,22 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/web/src/App.tsx` — portfolio content, sections, interactions, and theme toggle
+- `artifacts/web/src/index.css` — responsive visual system, light/dark themes, motion, and typography
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- The portfolio is a frontend-only presentation site because its content is supplied by the resume and does not require server persistence.
+- Resume claims are kept as the source of truth; unsupported personal details are intentionally not invented.
+- Theme preference is persisted locally so visitors can choose light or dark mode without an account.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+The site presents Hetvi's software engineering profile through an impact-led hero, measurable Citi experience, grouped technical skills, an AI-powered GitHub PR review project, education and research background, and direct professional contact links.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Prefers a bold and memorable portfolio with minimal, tasteful animations, hover states, scroll interactions, moderate contrast, and both light and dark themes.
 
 ## Gotchas
 
