@@ -220,16 +220,17 @@ function Hero() {
         <div className="hero-copy">
           <div className="hero-kicker reveal" data-testid="status-available">
             <span className="status-dot" aria-hidden="true" />
-          <span className="eyebrow">Software engineer · distributed systems</span>
+          <span className="eyebrow">Software engineer · Java backend</span>
           </div>
           <h1 className="hero-title display-font reveal reveal-delay-1" data-testid="text-hero-title">
-            Distributed<br />
-            systems<br />
-            <em>and backend work.</em>
+            Hetvi<br />
+            Distributed systems<br />
+            <em>Java · Kafka · backend.</em>
           </h1>
           <p className="hero-subtitle reveal reveal-delay-2" data-testid="text-hero-summary">
-            I&apos;m Hetvi, an SDE2 at Citi. I work on distributed, event-driven backend systems with a
-            focus on reliability, performance, and migrations.
+            I&apos;m Hetvi, an SDE2 at Citi. I work on Java and Spring Boot systems, including 17 Kafka
+            microservices, database migrations, and performance improvements such as 30% higher throughput
+            and 70% lower JVM heap usage.
           </p>
           <div className="hero-actions reveal reveal-delay-3">
             <button className="button-primary focus-ring" onClick={scrollToImpact} data-testid="button-see-impact">
@@ -252,7 +253,6 @@ function Hero() {
           <div className="orbit-core" data-testid="graphic-initials"><span>HB</span></div>
           <p className="hero-note">distributed systems<br />event-driven architecture<br />Citi Corp</p>
         </div>
-        <div className="hero-scroll" aria-hidden="true">Scroll to explore</div>
       </div>
     </section>
   );
@@ -361,16 +361,6 @@ function Project() {
         <article className="project-card reveal reveal-delay-1" data-testid="card-project-review-platform">
           <div className="project-topline">
             <span className="project-label">Personal project · in progress</span>
-            <a
-              className="focus-ring"
-              href="https://github.com/hetvi955"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Open Hetvi's GitHub profile"
-              data-testid="link-project-github"
-            >
-              <Github size={19} />
-            </a>
           </div>
           <h3>GitHub pull request<br />review<br /><em>platform.</em></h3>
           <p>
