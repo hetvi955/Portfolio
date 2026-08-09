@@ -26,45 +26,45 @@ type IconProps = { size?: number; strokeWidth?: number };
 
 const impacts = [
   {
-    name: 'Monolith, unbundled',
+    name: 'Monolith decomposition',
     detail:
-      'Decomposed a monolith into 17 Kafka microservices, giving the platform room to scale without taking on more coupling.',
+      'Decomposed a legacy monolith into 17 Kafka-based Java microservices and upgraded the shared framework across three services.',
     metric: '+30%',
   },
   {
-    name: 'Reliability, restored',
+    name: 'Production load balancing',
     detail:
-      'Recovered 99% service availability with zero customer-facing downtime across a high-stakes production incident.',
+      'Investigated uneven pod utilization, redesigned host allocation logic, and added regression tests for the affected services.',
     metric: '99%',
   },
   {
-    name: 'Replay, rethought',
+    name: 'Log replay client',
     detail:
-      'Built a Log Replay Fix Client that turned a manual verification loop into a faster, repeatable workflow.',
+      'Built an internal client that reconstructs FIX message flows from persisted metadata and validates request lifecycles against live queues.',
     metric: '-60%',
   },
   {
-    name: 'JVM, made lighter',
+    name: 'JVM memory and GC work',
     detail:
-      'Used memory profiling, GC optimization and thread-local pooling to reduce heap pressure and pause time.',
+      'Redesigned data structures and purge algorithms for memory-intensive batch processing, then profiled heap use and GC behavior.',
     metric: '-70%',
   },
   {
-    name: 'Batch, made steadier',
+    name: 'Sybase to Oracle migration',
     detail:
-      'Migrated 30+ SQL queries and 40+ jobs from Sybase to Oracle, reducing batch failure across the estate.',
+      'Rewrote 30+ SQL queries, built failover-aware data access APIs, and moved 40+ scheduled jobs from Python and Shell to Java services.',
     metric: '-60%',
   },
   {
-    name: 'Messaging, modernized',
+    name: 'Messaging and test migration',
     detail:
-      'Led Tibco-to-Solace migration and raised test coverage from 4% to 50%; TLS/Stunnel added zero measurable latency overhead.',
+      'Led a Tibco-to-Solace migration, increased automated test coverage, and implemented TLS-encrypted service communication with Stunnel.',
     metric: '4→50%',
   },
   {
-    name: 'Internship, shipped',
+    name: 'Reporting service internship',
     detail:
-      'Delivered a reporting service during the summer internship that reduced latency for its users.',
+      'Built a Java, Spring Boot, and Angular reporting service and automated stakeholder report generation with Apache POI.',
     metric: '-40%',
   },
 ];
@@ -223,17 +223,17 @@ function Hero() {
           <span className="eyebrow">Software engineer · distributed systems</span>
           </div>
           <h1 className="hero-title display-font reveal reveal-delay-1" data-testid="text-hero-title">
-            Systems<br />
-            that stay<br />
-            <em>in motion.</em>
+            Distributed<br />
+            systems<br />
+            <em>and backend work.</em>
           </h1>
           <p className="hero-subtitle reveal reveal-delay-2" data-testid="text-hero-summary">
-            I&apos;m Hetvi — an SDE2 at Citi building distributed, event-driven backend systems where
-            reliability is a feature, not a footnote.
+            I&apos;m Hetvi, an SDE2 at Citi. I work on distributed, event-driven backend systems with a
+            focus on reliability, performance, and migrations.
           </p>
           <div className="hero-actions reveal reveal-delay-3">
             <button className="button-primary focus-ring" onClick={scrollToImpact} data-testid="button-see-impact">
-              See the impact <ArrowDown size={15} />
+              View experience <ArrowDown size={15} />
             </button>
             <a
               className="button-ghost focus-ring"
@@ -264,14 +264,13 @@ function Proof() {
       <div className="portfolio-container">
         <div className="proof-grid">
           <div className="proof-lead reveal">
-            <div className="eyebrow">01 / The short version</div>
-            <h2 className="proof-title">Good systems leave evidence.</h2>
+            <div className="eyebrow">01 / Overview</div>
+            <h2 className="proof-title">A brief overview.</h2>
           </div>
           <div className="reveal reveal-delay-1">
             <p className="proof-copy" data-testid="text-proof-summary">
-              Over 3+ years, I&apos;ve worked across decomposition, messaging migrations, production
-              reliability, performance tuning, and secure financial communication. My measure of a
-              system is simple: what changed for the people and services around it?
+              I have 3+ years of experience working across system decomposition, messaging migrations,
+              production reliability, performance tuning, and secure financial communication.
             </p>
             <div className="proof-stats">
               <div className="proof-stat" data-testid="stat-years">
@@ -300,10 +299,10 @@ function Impact() {
       <div className="portfolio-container">
         <div className="impact-heading reveal">
           <div>
-            <div className="eyebrow">02 / Selected work · Citi Corp</div>
-            <h2 className="section-title">Built to hold.</h2>
+            <div className="eyebrow">02 / Experience · Citi Corp</div>
+            <h2 className="section-title">Recent work.</h2>
           </div>
-          <span className="section-index">2019 — now</span>
+          <span className="section-index">2022 — present</span>
         </div>
         <div className="impact-list" data-testid="list-impact">
           {impacts.map((impact, index) => (
@@ -316,7 +315,7 @@ function Impact() {
           ))}
         </div>
         <div className="impact-context reveal" data-testid="text-citi-context">
-          <p>“The work is often invisible when it works. The numbers make it visible.”</p>
+          <p>A few examples from my work at Citi.</p>
         </div>
       </div>
     </section>
@@ -329,10 +328,10 @@ function Skills() {
       <div className="portfolio-container">
         <div className="skills-heading reveal">
           <div>
-            <div className="eyebrow">03 / Working vocabulary</div>
-            <h2 className="section-title">The toolkit.</h2>
+            <div className="eyebrow">03 / Technical skills</div>
+            <h2 className="section-title">Technologies I use.</h2>
           </div>
-          <span className="section-index">hands-on, production-led</span>
+          <span className="section-index">backend, platforms, testing</span>
         </div>
         <div className="skills-grid" data-testid="grid-skills">
           {skillGroups.map(([name, skills], index) => (
@@ -355,9 +354,9 @@ function Project() {
     <section id="project" className="section-pad" data-testid="section-project">
       <div className="portfolio-container project-layout">
         <div className="project-intro reveal">
-          <div className="eyebrow">04 / Outside the day job</div>
-          <h2 className="section-title">A second pair of eyes.</h2>
-          <p>Personal project, built around a practical question: can code review remember what it has learned?</p>
+          <div className="eyebrow">04 / Personal project</div>
+          <h2 className="section-title">AI-assisted code review.</h2>
+          <p>A project exploring how context and previous feedback can be used during pull request review.</p>
         </div>
         <article className="project-card reveal reveal-delay-1" data-testid="card-project-review-platform">
           <div className="project-topline">
@@ -373,15 +372,15 @@ function Project() {
               <Github size={19} />
             </a>
           </div>
-          <h3>AI-powered<br />GitHub PR<br /><em>Review Platform.</em></h3>
+          <h3>GitHub pull request<br />review<br /><em>platform.</em></h3>
           <p>
-            A Java 17 and Spring Boot platform that reviews pull requests with context, remembers
-            earlier feedback, and scores risk before code reaches production.
+            A Java 17 and Spring Boot platform that uses pull request context, review memory, and risk
+            scoring to organize feedback.
           </p>
           <div className="project-points">
-            <div className="project-point"><strong>Contextual review</strong><span>reads changes in their project story</span></div>
-            <div className="project-point"><strong>Review memory</strong><span>keeps useful feedback in the loop</span></div>
-            <div className="project-point"><strong>PR risk scoring</strong><span>surfaces where attention matters</span></div>
+            <div className="project-point"><strong>Contextual review</strong><span>uses the surrounding project context</span></div>
+            <div className="project-point"><strong>Review memory</strong><span>stores earlier feedback for later reviews</span></div>
+            <div className="project-point"><strong>PR risk scoring</strong><span>adds a risk signal to each pull request</span></div>
           </div>
           <div className="project-tags">
             {['Java 17', 'Spring Boot', 'PostgreSQL', 'Docker', 'OpenAI / Gemini APIs'].map((tag) => <span className="project-tag" key={tag}>{tag}</span>)}
@@ -392,7 +391,7 @@ function Project() {
           <div className={`project-details ${open ? 'open' : ''}`} aria-hidden={!open}>
             <p>
               The platform combines GitHub pull request context with OpenAI/Gemini APIs, PostgreSQL
-              persistence, and Dockerized services to make review more consistent without making it less human.
+              persistence, and Dockerized services.
             </p>
           </div>
         </article>
@@ -407,8 +406,8 @@ function About() {
       <div className="portfolio-container">
         <div className="education-heading reveal">
           <div>
-            <div className="eyebrow">05 / The foundation</div>
-            <h2 className="section-title">Before the systems.</h2>
+            <div className="eyebrow">05 / Education and background</div>
+            <h2 className="section-title">Education and other work.</h2>
           </div>
           <span className="section-index">NIT Trichy</span>
         </div>
@@ -457,11 +456,11 @@ function Contact() {
       <div className="portfolio-container">
         <div className="contact-grid">
           <div className="reveal">
-            <div className="eyebrow">06 / Open channel</div>
-            <h2 className="contact-title">Let&apos;s make<br />something <em>hold.</em></h2>
+            <div className="eyebrow">06 / Contact</div>
+            <h2 className="contact-title">Get in<br /><em>touch.</em></h2>
           </div>
           <p className="contact-copy reveal reveal-delay-1">
-            For thoughtful engineering conversations, backend systems problems, or simply saying hello — my inbox is open.
+            If you&apos;d like to discuss backend systems, engineering work, or a potential collaboration, you can reach me here.
           </p>
         </div>
         <div className="contact-links reveal" data-testid="list-contact-links">
@@ -479,7 +478,7 @@ function Contact() {
           </a>
         </div>
         <div className="footer-line">
-          <span>© {year} Hetvi Bhansali · built with care</span>
+          <span>© {year} Hetvi Bhansali</span>
           <a className="back-top focus-ring" href="#home" data-testid="link-back-to-top">Back to top ↑</a>
         </div>
       </div>

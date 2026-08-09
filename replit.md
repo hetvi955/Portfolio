@@ -38,6 +38,7 @@ The site presents Hetvi's software engineering profile through an impact-led her
 ## User preferences
 
 - Prefers a bold and memorable portfolio with minimal, tasteful animations, hover states, scroll interactions, moderate contrast, and both light and dark themes.
+- Prefers direct, understated portfolio copy that describes the work without sounding salesy or self-promotional.
 
 ## Gotchas
 
