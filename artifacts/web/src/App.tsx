@@ -292,8 +292,8 @@ function Hero() {
             className="hero-subtitle reveal reveal-delay-2"
             data-testid="text-hero-summary"
           >
-            Beyond the day-to-day · AI/ML exploration · cloud platforms · new
-            tools and ideas in tech · learning by building.
+            Java backend · microservices · cloud platforms · new tools and ideas
+            in tech · beginning to explore AI/ML · learning by building.
           </p>
           <div className="hero-actions reveal reveal-delay-3">
             <button
@@ -317,10 +317,11 @@ function Hero() {
         <aside className="hero-focus reveal reveal-delay-2" aria-label="Areas of focus">
           <div className="hero-focus-label">What I work on</div>
           <ul className="hero-focus-list">
-            <li>AI / ML exploration</li>
+            <li>Java backend</li>
+            <li>Microservices</li>
             <li>Cloud platforms</li>
             <li>Emerging developer tools</li>
-            <li>Learning by building</li>
+            <li>AI / ML exploration</li>
           </ul>
           <div className="hero-focus-meta">
             <span>NIT Trichy · Spider R&amp;D</span>
