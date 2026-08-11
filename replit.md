@@ -39,6 +39,7 @@ The site presents Hetvi's software engineering profile through an impact-led her
 
 - Prefers a bold and memorable portfolio with minimal, tasteful animations, hover states, scroll interactions, moderate contrast, and both light and dark themes.
 - Prefers direct, understated portfolio copy that describes the work without sounding salesy or self-promotional.
+- Prefers concise, work-type-focused copy over resume-style paragraphs; use measurable outcomes selectively and avoid framing the profile around one employer.
 
 ## Gotchas
 

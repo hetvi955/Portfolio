@@ -26,58 +26,52 @@ type IconProps = { size?: number; strokeWidth?: number };
 
 const impacts = [
   {
-    name: "Monolith decomposition",
+    name: "Distributed systems",
     detail:
-      "Decomposed a legacy monolith into 17 Kafka-based Java microservices and upgraded the shared framework across three services.",
+      "Event-driven services, APIs, and independent deployments.",
     metric: "+30%",
   },
   {
-    name: "Production load balancing",
+    name: "Reliability engineering",
     detail:
-      "Investigated uneven pod utilization, redesigned host allocation logic, and added regression tests for the affected services.",
+      "Root-cause analysis, host allocation, and regression coverage.",
     metric: "99%",
   },
   {
-    name: "Log replay client",
+    name: "Developer tooling",
     detail:
-      "Built an internal client that reconstructs FIX message flows from persisted metadata and validates request lifecycles against live queues.",
+      "Debugging workflows and release validation for production systems.",
     metric: "-60%",
   },
   {
-    name: "JVM memory and GC work",
+    name: "JVM performance",
     detail:
-      "Redesigned data structures and purge algorithms for memory-intensive batch processing, then profiled heap use and GC behavior.",
+      "Memory profiling, data structures, and garbage-collection tuning.",
     metric: "-70%",
   },
   {
-    name: "Sybase to Oracle migration",
+    name: "Data and platform migrations",
     detail:
-      "Rewrote 30+ SQL queries, built failover-aware data access APIs, and moved 40+ scheduled jobs from Python and Shell to Java services.",
+      "Sybase→Oracle, batch services, and owned EMEA QA/automation host migration.",
     metric: "-60%",
   },
   {
-    name: "Messaging and test migration",
+    name: "Messaging and security",
     detail:
-      "Led a Tibco-to-Solace migration across multiple services, re-architecting message routing and increasing automated test coverage from 4% to 50%.",
+      "Tibco→Solace routing, Stunnel client sessions, authenticated TLS.",
     metric: "4→50%",
   },
   {
-    name: "Client session security",
+    name: "Reporting and delivery",
     detail:
-      "Implemented Stunnel-based TLS communication between internal services and external client systems, securing current client sessions over authenticated tunnels.",
-    metric: "TLS",
-  },
-  {
-    name: "EMEA environment pod migration",
-    detail:
-      "Led and owned the host migration for the EMEA QA and automation environment, coordinating validation, testing, and rollout on the new hosts.",
-    metric: "owned",
-  },
-  {
-    name: "Reporting service internship",
-    detail:
-      "Built a Java, Spring Boot, and Angular reporting service and automated stakeholder report generation with Apache POI.",
+      "Backend reporting and automated document generation.",
     metric: "-40%",
+  },
+  {
+    name: "Research and learning",
+    detail:
+      "Reinforcement learning for process optimization.",
+    metric: "-50%",
   },
 ];
 
@@ -126,7 +120,7 @@ function AppMeta() {
   useEffect(() => {
     document.title = "Hetvi Bhansali — Distributed systems engineer";
     const description =
-      "Portfolio of Hetvi Bhansali, a software engineer building distributed, event-driven backend systems at Citi.";
+      "Portfolio of Hetvi Bhansali, a software engineer working across distributed systems, developer tooling, and applied research.";
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) {
       meta = document.createElement("meta");
@@ -298,14 +292,10 @@ function Hero() {
             className="hero-subtitle reveal reveal-delay-2"
             data-testid="text-hero-summary"
           >
-            Backend Software Engineer with 3+ years of experience at Citi
-            building distributed, event-driven systems for high-throughput,
-            low-latency environments. Experienced in Java, Spring Boot, Kafka,
-            Docker, SQL, CI/CD, microservices, API design, database migrations,
-            and performance tuning. Delivered a monolith-to-microservices
-            migration and multiple infrastructure migrations from design through
-            production. Also builds AI-powered developer tools using OpenAI and
-            Gemini.
+            I work on distributed backend systems, event-driven architecture,
+            platform migrations, and performance-sensitive Java services. My
+            work spans production engineering, developer tooling, and research —
+            from messaging and infrastructure to applied machine learning.
           </p>
           <div className="hero-actions reveal reveal-delay-3">
             <button
@@ -326,6 +316,19 @@ function Hero() {
             </a>
           </div>
         </div>
+        <aside className="hero-focus reveal reveal-delay-2" aria-label="Areas of focus">
+          <div className="hero-focus-label">What I work on</div>
+          <ul className="hero-focus-list">
+            <li>Distributed systems</li>
+            <li>Event-driven architecture</li>
+            <li>Performance and reliability</li>
+            <li>Developer tooling</li>
+          </ul>
+          <div className="hero-focus-meta">
+            <span>NIT Trichy · Spider R&amp;D</span>
+            <span>Microsoft Azure Fundamentals · AZ-900</span>
+          </div>
+        </aside>
       </div>
     </section>
   );
@@ -342,11 +345,10 @@ function Proof() {
           </div>
           <div className="reveal reveal-delay-1">
             <p className="proof-copy" data-testid="text-proof-summary">
-              Across my work at Citi and related research, I have contributed to
-              system decomposition, messaging and database migrations,
-              production reliability, performance tuning, testing, reporting,
-              and secure financial communication. These are selected outcomes
-              from that work, rather than a single project.
+              I build and improve systems that need to be dependable under real
+              constraints: scale, latency, migration risk, and operational
+              complexity. The numbers below are selected outcomes across
+              professional work, research, and independent projects.
             </p>
             <div className="proof-stats">
               <div className="proof-stat" data-testid="stat-years">
@@ -429,10 +431,10 @@ function Impact() {
       <div className="portfolio-container">
         <div className="impact-heading reveal">
           <div>
-            <div className="eyebrow">02 / Experience · Citi Corp</div>
-            <h2 className="section-title">Recent work.</h2>
+            <div className="eyebrow">02 / Selected work</div>
+            <h2 className="section-title">Systems in practice.</h2>
           </div>
-          <span className="section-index">2022 — present</span>
+          <span className="section-index">production · research · tools</span>
         </div>
         <div className="impact-list" data-testid="list-impact">
           {impacts.map((impact, index) => (
@@ -448,8 +450,8 @@ function Impact() {
             </article>
           ))}
         </div>
-        <div className="impact-context reveal" data-testid="text-citi-context">
-          <p>A few examples from my work at Citi.</p>
+        <div className="impact-context reveal" data-testid="text-work-context">
+          <p>Interested in systems that make complexity easier to operate.</p>
         </div>
       </div>
     </section>
@@ -595,7 +597,7 @@ function About() {
             <div className="eyebrow">05 / Education and background</div>
             <h2 className="section-title">Education and other work.</h2>
           </div>
-          <span className="section-index">NIT Trichy</span>
+          <span className="section-index">education · community · research</span>
         </div>
         <div className="education-grid">
           <div className="education-card reveal" data-testid="card-education">
@@ -638,22 +640,22 @@ function About() {
             className="education-card reveal"
             data-testid="card-citi-current"
           >
-            <h3>SDE2 at Citi Corp</h3>
+            <h3>Backend engineering</h3>
             <p>
               Distributed, event-driven backend systems and production
               engineering.
             </p>
-            <div className="education-meta">Jul 2023 — Present</div>
+            <div className="education-meta">Jul 2023 — Present · Citi Corp</div>
           </div>
           <div
             className="education-card reveal reveal-delay-1"
             data-testid="card-citi-internship"
           >
-            <h3>Technology Analyst / SWE Summer Intern</h3>
+            <h3>Backend and reporting internship</h3>
             <p>
-              Citi Corp · reporting service delivery and backend performance.
+              Reporting service delivery and backend performance.
             </p>
-            <div className="education-meta">May 2022 — Jul 2022</div>
+            <div className="education-meta">May 2022 — Jul 2022 · Citi Corp</div>
           </div>
         </div>
       </div>
