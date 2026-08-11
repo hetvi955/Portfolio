@@ -58,8 +58,20 @@ const impacts = [
   {
     name: "Messaging and test migration",
     detail:
-      "Led a Tibco-to-Solace migration, increased automated test coverage, and implemented TLS-encrypted service communication with Stunnel.",
+      "Led a Tibco-to-Solace migration across multiple services, re-architecting message routing and increasing automated test coverage from 4% to 50%.",
     metric: "4→50%",
+  },
+  {
+    name: "Client session security",
+    detail:
+      "Implemented Stunnel-based TLS communication between internal services and external client systems, securing current client sessions over authenticated tunnels.",
+    metric: "TLS",
+  },
+  {
+    name: "EMEA environment pod migration",
+    detail:
+      "Led and owned the host migration for the EMEA QA and automation environment, coordinating validation, testing, and rollout on the new hosts.",
+    metric: "owned",
   },
   {
     name: "Reporting service internship",
@@ -279,22 +291,21 @@ function Hero() {
           >
             <span className="hero-name">Hetvi Bhansali</span>
             <span className="hero-specialty">
-              <em>
-                Distributed Systems · Event-Driven Architecture · Java
-              </em>
+              <em>Distributed Systems · Event-Driven Architecture · Java</em>
             </span>
           </h1>
           <p
             className="hero-subtitle reveal reveal-delay-2"
             data-testid="text-hero-summary"
           >
-            Backend Software Engineer with 3+ years of experience at Citi building
-            distributed, event-driven systems for high-throughput, low-latency
-            environments. Experienced in Java, Spring Boot, Kafka, Docker, SQL,
-            CI/CD, microservices, API design, database migrations, and performance
-            tuning. Delivered a monolith-to-microservices migration and multiple
-            infrastructure migrations from design through production. Also builds
-            AI-powered developer tools using OpenAI and Gemini.
+            Backend Software Engineer with 3+ years of experience at Citi
+            building distributed, event-driven systems for high-throughput,
+            low-latency environments. Experienced in Java, Spring Boot, Kafka,
+            Docker, SQL, CI/CD, microservices, API design, database migrations,
+            and performance tuning. Delivered a monolith-to-microservices
+            migration and multiple infrastructure migrations from design through
+            production. Also builds AI-powered developer tools using OpenAI and
+            Gemini.
           </p>
           <div className="hero-actions reveal reveal-delay-3">
             <button
@@ -315,23 +326,6 @@ function Hero() {
             </a>
           </div>
         </div>
-        <div
-          className="hero-orbit reveal reveal-delay-2"
-          aria-label="Hetvi Bhansali initials graphic"
-        >
-          <div className="orbit-ring" aria-hidden="true" />
-          <div className="orbit-ring orbit-ring-two" aria-hidden="true" />
-          <div className="orbit-core" data-testid="graphic-initials">
-            <span>HB</span>
-          </div>
-          <p className="hero-note">
-            distributed systems
-            <br />
-            event-driven architecture
-            <br />
-            Citi Corp
-          </p>
-        </div>
       </div>
     </section>
   );
@@ -344,31 +338,81 @@ function Proof() {
         <div className="proof-grid">
           <div className="proof-lead reveal">
             <div className="eyebrow">01 / Overview</div>
-            <h2 className="proof-title">A brief overview.</h2>
+            <h2 className="proof-title">Selected outcomes.</h2>
           </div>
           <div className="reveal reveal-delay-1">
             <p className="proof-copy" data-testid="text-proof-summary">
-              I have 3+ years of experience working across system decomposition,
-              messaging migrations, production reliability, performance tuning,
-              and secure financial communication.
+              Across my work at Citi and related research, I have contributed to
+              system decomposition, messaging and database migrations,
+              production reliability, performance tuning, testing, reporting,
+              and secure financial communication. These are selected outcomes
+              from that work, rather than a single project.
             </p>
             <div className="proof-stats">
               <div className="proof-stat" data-testid="stat-years">
                 <span className="proof-value">3+</span>
                 <span className="proof-label">
-                  years building backend systems
+                  years of backend engineering
                 </span>
+              </div>
+              <div className="proof-stat" data-testid="stat-throughput">
+                <span className="proof-value">+30%</span>
+                <span className="proof-label">system throughput</span>
               </div>
               <div className="proof-stat" data-testid="stat-services">
                 <span className="proof-value">17</span>
-                <span className="proof-label">
-                  Kafka microservices from one monolith
-                </span>
+                <span className="proof-label">Kafka microservices</span>
               </div>
               <div className="proof-stat" data-testid="stat-defects">
                 <span className="proof-value">-35%</span>
+                <span className="proof-label">production defects</span>
+              </div>
+              <div className="proof-stat" data-testid="stat-availability">
+                <span className="proof-value">99%</span>
                 <span className="proof-label">
-                  production defects after decomposition
+                  service availability restored
+                </span>
+              </div>
+              <div className="proof-stat" data-testid="stat-validation">
+                <span className="proof-value">-60%</span>
+                <span className="proof-label">release validation effort</span>
+              </div>
+              <div className="proof-stat" data-testid="stat-heap">
+                <span className="proof-value">-70%</span>
+                <span className="proof-label">JVM heap usage</span>
+              </div>
+              <div className="proof-stat" data-testid="stat-gc">
+                <span className="proof-value">-40%</span>
+                <span className="proof-label">GC pause time</span>
+              </div>
+              <div className="proof-stat" data-testid="stat-batch">
+                <span className="proof-value">-60%</span>
+                <span className="proof-label">batch failure rate</span>
+              </div>
+              <div className="proof-stat" data-testid="stat-coverage">
+                <span className="proof-value">4→50%</span>
+                <span className="proof-label">automated test coverage</span>
+              </div>
+              <div className="proof-stat" data-testid="stat-reporting">
+                <span className="proof-value">-40%</span>
+                <span className="proof-label">reporting latency</span>
+              </div>
+              <div className="proof-stat" data-testid="stat-migrations">
+                <span className="proof-value">30+</span>
+                <span className="proof-label">
+                  SQL queries / batch jobs migrated
+                </span>
+              </div>
+              <div className="proof-stat" data-testid="stat-complexity">
+                <span className="proof-value">-50%</span>
+                <span className="proof-label">
+                  non-linear process complexity
+                </span>
+              </div>
+              <div className="proof-stat" data-testid="stat-tls">
+                <span className="proof-value">0</span>
+                <span className="proof-label">
+                  measurable TLS latency overhead
                 </span>
               </div>
             </div>
@@ -568,6 +612,15 @@ function About() {
                 Office of International Relations, NIT Trichy
                 <br />
                 Mar 2022 — Mar 2023
+              </p>
+            </div>
+            <div className="side-item" data-testid="item-spider-r-and-d">
+              <h4>Spider R&amp;D · Web Development</h4>
+              <p>
+                Official programming club, NIT Trichy
+                <br />
+                Selected through a competitive induction process; part of the
+                approximately 70–80-member R&amp;D team.
               </p>
             </div>
             <div className="side-item" data-testid="item-research">
