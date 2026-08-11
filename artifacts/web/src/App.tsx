@@ -292,10 +292,8 @@ function Hero() {
             className="hero-subtitle reveal reveal-delay-2"
             data-testid="text-hero-summary"
           >
-            I work on distributed backend systems, event-driven architecture,
-            platform migrations, and performance-sensitive Java services. My
-            work spans production engineering, developer tooling, and research —
-            from messaging and infrastructure to applied machine learning.
+            Beyond the day-to-day · AI/ML exploration · cloud platforms · new
+            tools and ideas in tech · learning by building.
           </p>
           <div className="hero-actions reveal reveal-delay-3">
             <button
@@ -319,10 +317,10 @@ function Hero() {
         <aside className="hero-focus reveal reveal-delay-2" aria-label="Areas of focus">
           <div className="hero-focus-label">What I work on</div>
           <ul className="hero-focus-list">
-            <li>Distributed systems</li>
-            <li>Event-driven architecture</li>
-            <li>Performance and reliability</li>
-            <li>Developer tooling</li>
+            <li>AI / ML exploration</li>
+            <li>Cloud platforms</li>
+            <li>Emerging developer tools</li>
+            <li>Learning by building</li>
           </ul>
           <div className="hero-focus-meta">
             <span>NIT Trichy · Spider R&amp;D</span>
