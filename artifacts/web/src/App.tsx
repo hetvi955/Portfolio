@@ -293,7 +293,7 @@ function Hero() {
             data-testid="text-hero-summary"
           >
             Java backend · microservices · cloud platforms · new tools and ideas
-            in tech · beginning to explore AI/ML · learning by building.
+            in tech · exploring AI/ML · learning by building.
           </p>
           <div className="hero-actions reveal reveal-delay-3">
             <button

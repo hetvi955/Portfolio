@@ -35,12 +35,6 @@ A personal portfolio for software engineer Hetvi Bhansali, highlighting distribu
 
 The site presents Hetvi's software engineering profile through an impact-led hero, measurable Citi experience, grouped technical skills, an AI-powered GitHub PR review project, education and research background, and direct professional contact links.
 
-## User preferences
-
-- Prefers a bold and memorable portfolio with minimal, tasteful animations, hover states, scroll interactions, moderate contrast, and both light and dark themes.
-- Prefers direct, understated portfolio copy that describes the work without sounding salesy or self-promotional.
-- Prefers concise, work-type-focused copy over resume-style paragraphs; use measurable outcomes selectively and avoid framing the profile around one employer.
-
 ## Gotchas
 
 _Populate as you build — sharp edges, "always run X before Y" rules._
